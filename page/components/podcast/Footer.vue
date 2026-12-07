@@ -9,9 +9,13 @@
           v-for="link in links"
           :key="link.name"
           :href="link.href"
+          :aria-label="link.icon ? link.name : undefined"
+          :title="link.icon ? link.name : undefined"
+          :class="{ 'pod-footer-social': link.icon }"
           v-bind="podcastLinkAttrs(link.href)"
         >
-          {{ link.name }}
+          <i v-if="link.icon" :class="link.icon" aria-hidden="true"></i>
+          <template v-else>{{ link.name }}</template>
         </a>
       </nav>
     </div>
@@ -52,9 +56,25 @@ export default {
 
 .pod-footer-links {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 1.5rem;
   font-size: 0.9rem;
+}
+
+.pod-footer-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-block: -10px;
+  font-size: 1.4rem;
+}
+
+.pod-footer .pod-footer-social:link,
+.pod-footer .pod-footer-social:visited {
+  color: var(--pod-text);
 }
 
 .pod-footer :deep(a),

@@ -190,6 +190,11 @@
   ],
   "footer": [
     {
+      "name": "Instagram · @track_9_nyc",
+      "href": "https://www.instagram.com/track_9_nyc/",
+      "icon": "fab fa-instagram"
+    },
+    {
       "name": "Privacy Policy",
       "href": "/articles/privacy-policy"
     },
