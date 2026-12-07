@@ -81,7 +81,6 @@
             <span class="pod-episodes-stop" aria-hidden="true"></span>
             <span class="pod-episodes-stop-name">
               {{ next.station }}
-              <span v-if="next.language.badge" class="pod-episodes-stop-lang" :lang="next.language.htmlLang">{{ next.language.label }}</span>
             </span>
             <span class="pod-episodes-stop-ep">{{ page.nextStopLabel }}</span>
           </div>
@@ -96,7 +95,6 @@
               <span class="pod-episodes-stop" aria-hidden="true"></span>
               <span class="pod-episodes-stop-name">
                 {{ station.station }}
-                <span v-if="station.language.badge" class="pod-episodes-stop-lang" :lang="station.language.htmlLang">{{ station.language.label }}</span>
               </span>
               <span class="pod-episodes-stop-ep">{{ station.title }}</span>
             </a>
@@ -155,18 +153,18 @@ const images = Object.fromEntries(
 );
 
 // An episode names its language by code ("zh"); leaving it out means the
-// show's default. Only a non-default language earns a badge.
-const resolveLanguage = (code = page.defaultLanguage, hideBadge = false) => ({
+// show's default. The label appears only beside the episode date.
+const resolveLanguage = (code = page.defaultLanguage) => ({
   code,
   ...page.languages[code],
-  badge: !hideBadge && code !== page.defaultLanguage
+  badge: true
 });
 
 const allStations = page.stations.map((station) => ({
   ...station,
   character: images[station.character] ?? null,
   props: (station.props ?? []).map((prop) => ({ ...prop, image: images[prop.image] ?? null })).filter((prop) => prop.image),
-  language: resolveLanguage(station.language, station.hideLanguageBadge),
+  language: resolveLanguage(station.language),
   // Its share card, made at build time by scripts/share-cards.mjs.
   shareCard: `/podcast/share/${station.id}${lang === "en" ? "" : `.${lang}`}.jpg`
 }));

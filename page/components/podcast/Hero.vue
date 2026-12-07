@@ -43,6 +43,14 @@
       <div class="pod-hero-copy">
         <p class="pod-lede">{{ hero.body }}</p>
 
+        <nav v-if="hero.socials?.length" class="pod-hero-socials" aria-label="Social media">
+          <a v-for="social in hero.socials" :key="social.name" :href="social.href" target="_blank" rel="noopener">
+            <i :class="social.icon" aria-hidden="true"></i>
+            <span>{{ social.label }}</span>
+            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </nav>
+
         <!-- The hosts, up front. Lime has no field to fill on a white hero, so
           it rings each face and marks each name instead. -->
         <div v-if="hosts.length" class="pod-hero-hosts">
@@ -183,6 +191,35 @@ export default {
 .pod-hero-copy {
   grid-area: copy;
   align-self: start;
+}
+
+.pod-hero-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pod-hero-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--pod-rule);
+  border-radius: 999px;
+  color: var(--pod-text);
+  font-weight: 700;
+}
+
+.pod-hero-socials .fa-instagram {
+  font-size: 1.35rem;
+}
+
+.pod-hero-socials .fa-arrow-up-right-from-square {
+  font-size: 0.8rem;
+}
+
+.pod-hero-socials a:hover {
+  background: rgba(244, 241, 232, 0.12);
 }
 
 .pod-hero-inner .pod-hero-art {

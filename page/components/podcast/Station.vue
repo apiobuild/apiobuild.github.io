@@ -17,7 +17,6 @@
               <div class="pod-station-poster-rule"></div>
               <div class="pod-station-poster-guest">{{ station.posterSubtitle || station.guest }}</div>
             </template>
-            <span v-if="language.badge" class="pod-station-lang" :lang="language.htmlLang">{{ language.label }}</span>
           </div>
 
           <!-- Extras on the platform (a pet, a prop), placed in scene pixels
@@ -478,7 +477,8 @@ export default {
 }
 
 .pod-station-description a {
-  color: var(--pod-accent);
+  color: var(--pod-text);
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
