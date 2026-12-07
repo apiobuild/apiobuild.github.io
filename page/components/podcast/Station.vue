@@ -58,7 +58,7 @@
           {{ station.headline }}
         </p>
         <p v-if="station.description" class="pod-station-description" :lang="language.htmlLang">
-          {{ station.description }}
+          <template v-for="(part, index) in descriptionParts" :key="index"><a v-if="part.href" :href="part.href" target="_blank" rel="noopener">{{ part.text }}</a><template v-else>{{ part.text }}</template></template>
         </p>
       </div>
 
@@ -98,6 +98,15 @@ const props = defineProps({
 
 // "#" or a missing link is an episode that isn't out yet.
 const live = computed(() => !!props.station.spotify && props.station.spotify !== "#");
+
+const descriptionParts = computed(() => {
+  const description = props.station.description || "";
+  const link = props.station.descriptionLink;
+  if (!link?.text) return [{ text: description }];
+  return description.split(link.text).flatMap((text, index) =>
+    index ? [{ text: link.text, href: link.href }, { text }] : [{ text }]
+  );
+});
 
 const date = computed(() =>
   formatAirDate(props.station.date, { month: "short", day: "numeric", year: "numeric" }, props.labels.dateLocale)
@@ -466,6 +475,12 @@ export default {
   font-size: 1rem;
   line-height: 1.5;
   max-width: 36rem;
+}
+
+.pod-station-description a {
+  color: var(--pod-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .pod-station-listen {
