@@ -37,6 +37,7 @@
       "posterTitle": "Catfight Coffee",
       "posterSubtitle": "Part 2 · Meiling",
       "language": "zh",
+      "hideLanguageBadge": true,
       "descriptionLink": {
         "text": "@track_9_nyc",
         "href": "https://www.instagram.com/track_9_nyc/"

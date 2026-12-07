@@ -156,17 +156,17 @@ const images = Object.fromEntries(
 
 // An episode names its language by code ("zh"); leaving it out means the
 // show's default. Only a non-default language earns a badge.
-const resolveLanguage = (code = page.defaultLanguage) => ({
+const resolveLanguage = (code = page.defaultLanguage, hideBadge = false) => ({
   code,
   ...page.languages[code],
-  badge: code !== page.defaultLanguage
+  badge: !hideBadge && code !== page.defaultLanguage
 });
 
 const allStations = page.stations.map((station) => ({
   ...station,
   character: images[station.character] ?? null,
   props: (station.props ?? []).map((prop) => ({ ...prop, image: images[prop.image] ?? null })).filter((prop) => prop.image),
-  language: resolveLanguage(station.language),
+  language: resolveLanguage(station.language, station.hideLanguageBadge),
   // Its share card, made at build time by scripts/share-cards.mjs.
   shareCard: `/podcast/share/${station.id}${lang === "en" ? "" : `.${lang}`}.jpg`
 }));
